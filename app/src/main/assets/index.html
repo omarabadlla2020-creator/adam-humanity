@@ -11,105 +11,203 @@
 *{box-sizing:border-box}
 body{
 margin:0;
-padding:16px;
+padding:0 0 85px;
 font-family:Arial,sans-serif;
 background:#101820;
 color:white;
-text-align:center;
 }
-header{padding:22px 10px}
-h1,h2{color:#f4c66a}
-h1{font-size:29px}
+header{
+padding:25px 16px;
+text-align:center;
+background:#172632;
+border-bottom:1px solid #354653;
+}
+h1{color:#f4c66a;font-size:29px;margin:5px}
+h2{color:#f4c66a;font-size:20px}
+p{color:#dce5eb;line-height:1.6}
+.container{max-width:600px;margin:auto;padding:12px}
 .card{
 background:#203342;
-padding:20px;
+padding:18px;
 border-radius:16px;
-max-width:460px;
-margin:18px auto;
-}
-p{line-height:1.7;color:#e2e8ed}
-textarea{
-width:100%;
-min-height:120px;
-padding:13px;
-border-radius:10px;
-border:1px solid #b9c5ce;
-font-size:15px;
-font-family:Arial;
-resize:vertical;
+margin:15px 0;
 }
 button,a{
 display:block;
 width:100%;
-padding:15px;
-margin-top:12px;
+padding:14px;
+margin-top:10px;
 border:0;
 border-radius:10px;
 background:#e8b957;
 color:#17212a;
 font-size:15px;
 font-weight:bold;
+text-align:center;
 text-decoration:none;
 cursor:pointer;
 }
 .secondary{background:#d5e0e8}
-footer{padding:20px}
+textarea{
+width:100%;
+min-height:100px;
+padding:12px;
+border-radius:10px;
+font-size:15px;
+}
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+justify-content:space-around;
+background:#172632;
+padding:12px 3px;
+border-top:1px solid #45515c;
+z-index:5;
+}
+.nav a{
+background:none;
+color:white;
+font-size:12px;
+padding:8px 2px;
+margin:0;
+width:auto;
+}
+.story-list{
+display:flex;
+gap:12px;
+overflow-x:auto;
+padding:8px 0;
+}
+.story{
+min-width:85px;
+text-align:center;
+}
+.circle{
+width:65px;
+height:65px;
+margin:auto;
+border:3px solid #e8b957;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+}
+.tag{color:#f4c66a;font-size:12px}
+footer{text-align:center;padding:20px}
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="home">
 <h1>ADAM HUMANITY</h1>
 <p>Humanity before anything else ❤️</p>
+<p>Every voice matters. Every share matters.</p>
 </header>
+
+<div class="container">
 
 <div class="card">
 <h2>HELP ADAM REACH SAFETY</h2>
-<p>Your kindness can make a difference.</p>
+<p>Adam needs humanity, compassion and support.</p>
 <a href="https://chuffed.org/project/205046-help-adam-leave">
-SUPPORT ADAM
+❤️ SUPPORT ADAM
 </a>
+<button onclick="shareCampaign()">SHARE CAMPAIGN</button>
 </div>
 
-<div class="card">
-<h2>YOUR MESSAGE</h2>
-<p>Share a message of humanity and hope.</p>
+<section id="stories" class="card">
+<h2>HUMANITY STORIES</h2>
+<p>Stories of kindness and hope.</p>
+<div class="story-list">
+<div class="story">
+<div class="circle">❤️</div>
+<p>Humanity</p>
+</div>
+<div class="story">
+<div class="circle">🕊️</div>
+<p>Hope</p>
+</div>
+<div class="story">
+<div class="circle">🤝</div>
+<p>Support</p>
+</div>
+</div>
+<a href="https://www.instagram.com/">SHARE AN INSTAGRAM STORY</a>
+</section>
+
+<section id="posts" class="card">
+<h2>HUMANITY POSTS</h2>
+<p class="tag">A MESSAGE FOR THE WORLD</p>
+<p>
+Imagine wishing for a safe place to sleep.
+For millions, safety is not guaranteed.
+Don't let humanity disappear. ❤️
+</p>
+<button onclick="copyPost()">COPY POST + LINK</button>
+<button class="secondary" onclick="shareCampaign()">SHARE POST</button>
+</section>
+
+<section id="videos" class="card">
+<h2>HUMANITY VIDEOS</h2>
+<p>Help spread Adam's story through videos.</p>
+<a href="https://www.instagram.com/">OPEN INSTAGRAM</a>
+<a href="https://www.tiktok.com/">OPEN TIKTOK</a>
+<p class="tag">Create a video, add your message and share the campaign.</p>
+</section>
+
+<section class="card">
+<h2>WRITE YOUR MESSAGE</h2>
+<p>Write your own message and share it with the world.</p>
 <textarea id="message">Even $1 can make a difference. Please don't let Adam face this alone. Humanity starts with you. ❤️</textarea>
 <button onclick="copyMessage()">COPY MESSAGE + LINK</button>
 <button class="secondary" onclick="shareMessage()">SHARE MESSAGE</button>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>INSTAGRAM</h2>
-<p>Prepare your campaign post or story.</p>
 <textarea id="instagram">Please don't look away. Every small act of kindness matters. Stand with Adam. ❤️</textarea>
-<button onclick="copySocial('instagram')">COPY INSTAGRAM CAPTION + LINK</button>
+<button onclick="copySocial('instagram')">COPY INSTAGRAM CAPTION</button>
 <a href="https://www.instagram.com/">OPEN INSTAGRAM</a>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>TIKTOK</h2>
-<p>Prepare your TikTok video caption.</p>
 <textarea id="tiktok">Gaza needs your humanity. Even $1 can make a difference. Help Adam reach safety. ❤️ #Gaza #Humanity #HelpAdam</textarea>
-<button onclick="copySocial('tiktok')">COPY TIKTOK CAPTION + LINK</button>
+<button onclick="copySocial('tiktok')">COPY TIKTOK CAPTION</button>
 <a href="https://www.tiktok.com/">OPEN TIKTOK</a>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
 <h2>DONATION LINK</h2>
-<p>Help Adam by sharing the campaign link.</p>
+<p>Every share can help Adam reach safety.</p>
 <button onclick="copyLink()">COPY DONATION LINK</button>
-<button class="secondary" onclick="shareLink()">SHARE DONATION LINK</button>
+<button class="secondary" onclick="shareCampaign()">SHARE DONATION LINK</button>
+<a href="https://chuffed.org/project/205046-help-adam-leave">OPEN DONATION PAGE</a>
+</section>
+
 </div>
 
 <footer>
 <p>Thank you for standing with humanity ❤️</p>
-<p>Every share matters.</p>
+<p>ADAM HUMANITY</p>
 </footer>
 
+<nav class="nav">
+<a href="#home">🏠 Home</a>
+<a href="#stories">⭕ Stories</a>
+<a href="#posts">📝 Posts</a>
+<a href="#videos">🎬 Videos</a>
+<a href="#home">❤️ Donate</a>
+</nav>
+
 <script>
-const campaignLink="https://chuffed.org/project/205046-help-adam-leave";
+const campaignLink =
+"https://chuffed.org/project/205046-help-adam-leave";
 
 async function copyText(text){
 try{
@@ -124,6 +222,10 @@ prompt("Copy your text:",text);
 }
 }
 
+function copyLink(){
+copyText(campaignLink);
+}
+
 function copyMessage(){
 const text=document.getElementById("message").value.trim()
 +"\n\n"+campaignLink;
@@ -136,8 +238,10 @@ const text=document.getElementById(id).value.trim()
 copyText(text);
 }
 
-function copyLink(){
-copyText(campaignLink);
+function copyPost(){
+const text="Imagine wishing for a safe place to sleep. Don't let humanity disappear. ❤️"
++"\n\n"+campaignLink;
+copyText(text);
 }
 
 async function shareText(title,text){
@@ -153,11 +257,15 @@ copyText(text);
 function shareMessage(){
 const text=document.getElementById("message").value.trim()
 +"\n\n"+campaignLink;
-shareText("Help Adam",text);
+shareText("ADAM HUMANITY",text);
 }
 
-function shareLink(){
+function shareCampaign(){
+if(window.AndroidShare){
+AndroidShare.share();
+}else{
 shareText("Help Adam reach safety",campaignLink);
+}
 }
 </script>
 
