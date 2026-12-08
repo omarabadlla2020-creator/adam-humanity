@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,12 +65,14 @@ footer { padding: 20px; color: #aab7c2; font-size: 12px; }
 const campaignLink = "https://chuffed.org/project/205046-help-adam-leave";
 
 function shareCampaign() {
-    if (navigator.share) {
+    if (window.AndroidShare) {
+        AndroidShare.share();
+    } else if (navigator.share) {
         navigator.share({
             title: "Help Adam Reach Safety",
             text: "Please support Adam's campaign.",
             url: campaignLink
-        });
+        }).catch(() => copyLink());
     } else {
         copyLink();
     }
