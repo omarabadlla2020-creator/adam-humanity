@@ -3,85 +3,115 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADAM HUMANITY</title>
 <style>
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #101820;
-    color: white;
-    text-align: center;
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#101820;
+  color:white;
+  text-align:center;
 }
-header {
-    padding: 35px 15px;
-    background: #182a38;
-}
-h1 { color: #f4c66a; }
-main { padding: 25px 20px; }
+header {padding:20px;}
+h1 {color:#f4c66a;}
 .card {
-    background: #203342;
-    padding: 25px;
-    border-radius: 16px;
-    margin: 20px auto;
-    max-width: 420px;
+  background:#203342;
+  padding:22px;
+  border-radius:16px;
+  max-width:450px;
+  margin:20px auto;
 }
-p { line-height: 1.7; color: #e2e8ed; }
-a, button {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 15px;
-    margin-top: 15px;
-    border: 0;
-    border-radius: 9px;
-    background: #e8b957;
-    color: #17212a;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
+p {line-height:1.6;color:#e2e8ed;}
+textarea {
+  width:100%;
+  box-sizing:border-box;
+  min-height:130px;
+  padding:12px;
+  border-radius:9px;
+  font-size:15px;
 }
-button { cursor: pointer; }
-footer { padding: 20px; color: #aab7c2; font-size: 12px; }
+button,a {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  padding:15px;
+  margin-top:13px;
+  border:0;
+  border-radius:9px;
+  background:#e8b957;
+  color:#17212a;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+}
+.secondary {background:#d5e0e8;}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ADAM HUMANITY</h1>
 <p>Humanity before anything else.</p>
 </header>
-<main>
+
 <div class="card">
 <h2>Help Adam Reach Safety</h2>
-<p>Adam is a young man in Gaza who needs a chance to reach safety.</p>
-<p>Your kindness, no matter how small, can make a difference.</p>
-<a href="https://chuffed.org/project/205046-help-adam-leave" target="_blank">SUPPORT ADAM</a>
-<button onclick="shareCampaign()">SHARE CAMPAIGN</button>
-<button onclick="copyLink()">COPY DONATION LINK</button>
-</div>
-</main>
-<footer>Thank you for standing with humanity.</footer>
-<script>
-const campaignLink = "https://chuffed.org/project/205046-help-adam-leave";
+<p>Every act of kindness matters. Stand with Adam.</p>
 
-function shareCampaign() {
-    if (window.AndroidShare) {
-        AndroidShare.share();
-    } else if (navigator.share) {
-        navigator.share({
-            title: "Help Adam Reach Safety",
-            text: "Please support Adam's campaign.",
-            url: campaignLink
-        }).catch(() => copyLink());
-    } else {
-        copyLink();
-    }
+<a href="https://chuffed.org/project/205046-help-adam-leave">
+SUPPORT ADAM
+</a>
+
+<h3>Your Message</h3>
+<textarea id="message">Even $1 can make a difference. Please don't let Adam face this alone. Humanity starts with you. ❤️</textarea>
+
+<button onclick="copyMessage()">COPY MESSAGE + LINK</button>
+<button class="secondary" onclick="shareMessage()">SHARE MESSAGE</button>
+<button class="secondary" onclick="copyLink()">COPY DONATION LINK</button>
+</div>
+
+<footer>Thank you for standing with humanity. ❤️</footer>
+
+<script>
+const campaignLink =
+"https://chuffed.org/project/205046-help-adam-leave";
+
+function getFullMessage() {
+  return document.getElementById("message").value.trim()
+  + "\n\n" + campaignLink;
 }
 
-function copyLink() {
-    navigator.clipboard.writeText(campaignLink)
-        .then(() => alert("Campaign link copied!"))
-        .catch(() => alert(campaignLink));
+async function copyMessage() {
+  try {
+    await navigator.clipboard.writeText(getFullMessage());
+    alert("Message and link copied!");
+  } catch(e) {
+    prompt("Copy your message:",getFullMessage());
+  }
+}
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(campaignLink);
+    alert("Campaign link copied!");
+  } catch(e) {
+    prompt("Copy campaign link:",campaignLink);
+  }
+}
+
+async function shareMessage() {
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title:"Help Adam",
+        text:getFullMessage()
+      });
+    } catch(e) {}
+  } else {
+    copyMessage();
+  }
 }
 </script>
 </body>
