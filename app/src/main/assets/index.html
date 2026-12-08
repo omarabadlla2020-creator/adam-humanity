@@ -9,219 +9,199 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
-margin:0;
-padding:14px;
-font-family:Arial,sans-serif;
-background:#101820;
-color:white;
-text-align:center;
+  margin:0;
+  padding:20px;
+  background:#101820;
+  color:#fff;
+  font-family:Arial,sans-serif;
 }
-
-header{padding:24px 10px}
-
-h1,h2{color:#f4c66a}
-h1{font-size:30px}
-h2{font-size:22px}
-
+.container{
+  max-width:600px;
+  margin:auto;
+}
+h1{
+  text-align:center;
+  color:#fff;
+  font-size:30px;
+  margin:15px 0 8px;
+}
+.subtitle{
+  text-align:center;
+  color:#c5cbd0;
+  margin-bottom:25px;
+}
 .card{
-background:#203342;
-padding:22px;
-border-radius:16px;
-max-width:460px;
-margin:20px auto;
+  background:#1b2833;
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:18px;
+  border:1px solid #344653;
 }
-
-p{
-line-height:1.7;
-color:#e2e8ed;
-font-size:16px;
+h2{
+  font-size:20px;
+  margin:0 0 12px;
+  color:#fff;
 }
-
 textarea{
-width:100%;
-min-height:125px;
-padding:14px;
-border-radius:10px;
-border:1px solid #b9c5ce;
-font-size:16px;
-font-family:Arial;
-resize:vertical;
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #526574;
+  background:#101820;
+  color:white;
+  font-size:16px;
+  resize:vertical;
 }
-
-button,a{
-display:block;
-width:100%;
-padding:16px;
-margin-top:14px;
-border:0;
-border-radius:10px;
-background:#e8b957;
-color:#17212a;
-font-size:16px;
-font-weight:bold;
-text-decoration:none;
-cursor:pointer;
+button{
+  width:100%;
+  padding:15px;
+  margin-top:10px;
+  border:0;
+  border-radius:9px;
+  background:#19a66a;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
 }
-
-.secondary{background:#d5e0e8}
-
-footer{padding:20px}
-
-button:active,a:active{
-opacity:.75;
+button.secondary{
+  background:#344653;
+}
+.link{
+  color:#8ed8ff;
+  word-break:break-all;
+  font-size:14px;
+  margin-top:12px;
+}
+.note{
+  text-align:center;
+  color:#aeb9c1;
+  font-size:13px;
+  margin-top:20px;
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
 <h1>ADAM HUMANITY</h1>
-<p>Humanity before anything else ❤️</p>
-</header>
+<p class="subtitle">Humanity Before Everything</p>
 
 <div class="card">
-<h2>HELP ADAM REACH SAFETY</h2>
-<p>Your kindness can make a difference.</p>
-<a href="https://chuffed.org/project/205046-help-adam-leave">
-❤️ SUPPORT ADAM
-</a>
-</div>
+<h2>SUPPORT ADAM</h2>
+<textarea id="message">Before anything else, Adam is a human being.
 
-<div class="card">
-<h2>YOUR MESSAGE</h2>
-<p>Share a message of humanity and hope.</p>
+He needs your help to reach safety.
+Please stand with him. Every share can make a difference.
 
-<textarea id="message">Even $1 can make a difference. Please don't let Adam face this alone. Humanity starts with you. ❤️</textarea>
-
-<button onclick="copyMessage()">COPY MESSAGE + LINK</button>
+Humanity begins when we care.</textarea>
+<button onclick="copyMessage()">COPY MESSAGE</button>
 <button class="secondary" onclick="shareMessage()">SHARE MESSAGE</button>
 </div>
 
 <div class="card">
 <h2>INSTAGRAM</h2>
-<p>Prepare your campaign post or story.</p>
+<textarea id="instagram">Please don't look away.
 
-<textarea id="instagram">Please don't look away. Every small act of kindness matters. Stand with Adam. ❤️</textarea>
+Adam is a human being who needs a chance to reach safety.
+Your support and kindness can make a difference.
 
+Humanity before everything. ❤️</textarea>
 <button onclick="copySocial('instagram')">COPY INSTAGRAM CAPTION + LINK</button>
-<button onclick="openInstagram()">SHARE ON INSTAGRAM</button>
+<button onclick="sendToPeople()">SHARE WITH PEOPLE ON INSTAGRAM</button>
 </div>
 
 <div class="card">
 <h2>TIKTOK</h2>
-<p>Prepare your TikTok video caption.</p>
+<textarea id="tiktok">Adam needs your support.
 
-<textarea id="tiktok">Gaza needs your humanity. Even $1 can make a difference. Help Adam reach safety. ❤️ #Gaza #Humanity #HelpAdam</textarea>
+Please help share his story and give him a chance to reach safety.
 
+Even sharing this message can help.
+Humanity matters. ❤️</textarea>
 <button onclick="copySocial('tiktok')">COPY TIKTOK CAPTION + LINK</button>
-<button onclick="openTikTok()">SHARE ON TIKTOK</button>
+<button onclick="sendToPeople()">SHARE WITH PEOPLE ON TIKTOK</button>
 </div>
 
 <div class="card">
 <h2>DONATION LINK</h2>
-<p>Help Adam by sharing the campaign link.</p>
-
+<div class="link" id="campaignLink">
+https://chuffed.org/project/205046-help-adam-leave
+</div>
 <button onclick="copyLink()">COPY DONATION LINK</button>
-<button class="secondary" onclick="shareLink()">SHARE DONATION LINK</button>
+<button class="secondary" onclick="shareMessage()">SHARE DONATION LINK</button>
 </div>
 
-<footer>
-<p>Thank you for standing with humanity ❤️</p>
-<p>Every share matters.</p>
-</footer>
+<p class="note">Thank you for standing with Adam. ❤️</p>
+
+</div>
 
 <script>
-
 const campaignLink =
 "https://chuffed.org/project/205046-help-adam-leave";
 
-async function copyText(text){
-try{
-if(navigator.clipboard && navigator.clipboard.writeText){
-await navigator.clipboard.writeText(text);
-alert("Copied successfully!");
-}else{
-prompt("Copy your text:",text);
+function fullText(id){
+  return document.getElementById(id).value.trim()
+    + "\n\n" + campaignLink;
 }
-}catch(e){
-prompt("Copy your text:",text);
+
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert("Copied successfully"))
+      .catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
 }
+
+function fallbackCopy(text){
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  alert("Copied successfully");
 }
 
 function copyMessage(){
-const text =
-document.getElementById("message").value.trim()
-+"\n\n"+campaignLink;
-
-copyText(text);
+  copyText(fullText("message"));
 }
 
 function copySocial(id){
-const text =
-document.getElementById(id).value.trim()
-+"\n\n"+campaignLink;
-
-copyText(text);
+  copyText(fullText(id));
 }
 
 function copyLink(){
-copyText(campaignLink);
-}
-
-async function shareText(title,text){
-if(navigator.share){
-try{
-await navigator.share({
-title:title,
-text:text
-});
-}catch(e){}
-}else{
-copyText(text);
-}
+  copyText(campaignLink);
 }
 
 function shareMessage(){
-const text =
-document.getElementById("message").value.trim()
-+"\n\n"+campaignLink;
+  const text=fullText("message");
 
-shareText("Help Adam",text);
+  if(window.AndroidShare){
+    AndroidShare.share();
+  }else if(navigator.share){
+    navigator.share({text:text}).catch(()=>copyText(text));
+  }else{
+    copyText(text);
+  }
 }
 
-function shareLink(){
-shareText("Help Adam reach safety",campaignLink);
-}
+function sendToPeople(){
+  const text=fullText("instagram");
 
-function openInstagram(){
-const text =
-document.getElementById("instagram").value.trim()
-+"\n\n"+campaignLink;
-
-if(window.AndroidShare){
-AndroidShare.copyAndOpenInstagram(text);
-}else{
-copyText(text);
-window.open("https://www.instagram.com/","_blank");
+  if(window.AndroidShare){
+    AndroidShare.share();
+  }else if(navigator.share){
+    navigator.share({text:text}).catch(()=>copyText(text));
+  }else{
+    copyText(text);
+  }
 }
-}
-
-function openTikTok(){
-const text =
-document.getElementById("tiktok").value.trim()
-+"\n\n"+campaignLink;
-
-if(window.AndroidShare){
-AndroidShare.copyAndOpenTikTok(text);
-}else{
-copyText(text);
-window.open("https://www.tiktok.com/","_blank");
-}
-}
-
 </script>
 
 </body>
